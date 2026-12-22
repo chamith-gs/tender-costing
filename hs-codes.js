@@ -1,0 +1,282 @@
+// hs-codes.js — statutory rates only.
+// Clearing and VAT/SSCL uplift are user inputs in the tool.
+// SSCL% and VAT% pre-fill Margin & Taxes; user can override.
+// All rates are decimals: 0.10 = 10%.
+//
+// Optional fields:
+//   customsDutyPerKg / cessPerKg / sclPerKg — charged in Rs per kg of net weight, not as a %.
+//   notPayable — taxes assessed (they stay in the VAT/SSCL base) but not paid by the importer.
+
+window.HS_CODES = [
+  {
+    code: "0402.10.00",
+    label: "0402.10.00 — Milk powder, fat ≤ 1.5%",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "1504.20.00",
+    label: "1504.20.00 — Fish oils and fractions (other than liver oils)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "1517.90.00",
+    label: "1517.90.00 — Edible mixtures of fats and oils",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    sclPerKg: 200,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "1901.10.10",
+    label: "1901.10.10 — Preparations for infants / young children (VAT 0%)",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "1901.10.90",
+    label: "1901.10.90 — Preparations for infants / young children, other",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2106.90.43",
+    label: "2106.90.43 — Food preparations (milk powder, dietary)",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2106.90.49",
+    label: "2106.90.49 — Food preparations (cess 10%)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.10, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2106.90.99",
+    label: "2106.90.99 — Food preparations, other (cess 30%)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.30, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2106.90.99-707",
+    label: "2106.90.99-707 — Food preparations, other (707: only PAL + SSCL payable)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.30, xid: 0.00,
+    notPayable: ["customsDuty", "cess", "vat"],
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2309.10.00",
+    label: "2309.10.00 — Dog or cat food, retail",
+    customsDuty: 0.20, pal: 0.10, cess: 0.10, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2309.90.90",
+    label: "2309.90.90 — Animal feed preparations, other",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "2828.10.00",
+    label: "2828.10.00 — Calcium hypochlorite",
+    customsDuty: 0.00, pal: 0.10, cess: 0.10, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3002.12.00",
+    label: "3002.12.00 — Antisera and other blood fractions",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3002.42.00",
+    label: "3002.42.00 — Vaccines for veterinary medicine",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3002.90.00",
+    label: "3002.90.00 — Blood, toxins, cultures and similar, other",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3005.10.00",
+    label: "3005.10.00 — Adhesive dressings",
+    customsDuty: 0.20, pal: 0.10, cess: 0.00, xid: 0.00,
+    cessPerKg: 125,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3005.90.00",
+    label: "3005.90.00 — Wadding, gauze, bandages, tapes, other",
+    customsDuty: 0.20, pal: 0.10, cess: 0.00, xid: 0.00,
+    cessPerKg: 125,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3006.10.00",
+    label: "3006.10.00 — Sterile sutures, surgical adhesives, haemostatics",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3006.40.00",
+    label: "3006.40.00 — Dental cements and fillings, bone cements",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3006.70.00",
+    label: "3006.70.00 — Medical gel / lubricant preparations",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3304.99.00",
+    label: "3304.99.00 — Beauty / skin care preparations, other",
+    customsDuty: 0.20, pal: 0.00, cess: 0.00, xid: 0.00,
+    cessPerKg: 1300,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3305.10.00",
+    label: "3305.10.00 — Shampoos",
+    customsDuty: 0.20, pal: 0.00, cess: 0.00, xid: 0.00,
+    cessPerKg: 750,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3306.10.00",
+    label: "3306.10.00 — Dentifrices (toothpaste)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.35, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3306.20.00",
+    label: "3306.20.00 — Dental floss",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3401.11.20",
+    label: "3401.11.20 — Soap / cleansing wipes for toilet use",
+    customsDuty: 0.20, pal: 0.00, cess: 0.30, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3401.30.90",
+    label: "3401.30.90 — Skin-washing preparations (face wash), other",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    customsDutyPerKg: 250, cessPerKg: 550,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3822.11.00",
+    label: "3822.11.00 — Diagnostic reagents / kits, malaria",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3822.12.00",
+    label: "3822.12.00 — Diagnostic reagents / kits, Zika and similar",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "3822.19.00",
+    label: "3822.19.00 — Diagnostic reagents / kits, other",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "6307.90.90",
+    label: "6307.90.90 — Ankle Supports (2D Ankle Support)",
+    customsDuty: 0.20, pal: 0.10, cess: 0.30, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8202.10.00",
+    label: "8202.10.00 — Hand saws",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8207.70.00",
+    label: "8207.70.00 — Milling tools",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8414.10.00",
+    label: "8414.10.00 — Vacuum pumps",
+    customsDuty: 0.00, pal: 0.05, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8419.89.90",
+    label: "8419.89.90 — Heating / cooling treatment equipment, other",
+    customsDuty: 0.00, pal: 0.05, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8421.39.00",
+    label: "8421.39.00 — Gas filtering / purifying machinery, other",
+    customsDuty: 0.00, pal: 0.05, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8479.89.90",
+    label: "8479.89.90 — Machines with individual functions, other",
+    customsDuty: 0.00, pal: 0.05, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "8536.10.00",
+    label: "8536.10.00 — Fuses",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9018.20.00",
+    label: "9018.20.00 — Ultraviolet / infrared apparatus",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9018.39.00",
+    label: "9018.39.00 — Needles, catheters, cannulae and the like",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9018.49.00",
+    label: "9018.49.00 — Dental instruments and appliances, other",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9018.50.00",
+    label: "9018.50.00 — Ophthalmic instruments and appliances",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9018.90.00",
+    label: "9018.90.00 — Medical instruments and appliances, other",
+    customsDuty: 0.00, pal: 0.10, cess: 0.00, xid: 0.00,
+    vat: 0.18, sscl: 0.025, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9021.39.00",
+    label: "9021.39.00 — Artificial parts of the body, other",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+  {
+    code: "9021.90.00",
+    label: "9021.90.00 — Appliances worn, carried or implanted, other",
+    customsDuty: 0.00, pal: 0.00, cess: 0.00, xid: 0.00,
+    vat: 0.00, sscl: 0.000, vatBaseUplift: 1.10,
+  },
+];
